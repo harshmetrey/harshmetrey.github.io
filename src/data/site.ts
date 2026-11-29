@@ -12,7 +12,7 @@ export const profile = {
     'Eight years shipping production web and mobile software. I currently lead a cross-platform team at Accenture, mentor engineers, and publish open-source tools for the React ecosystem.',
   availability: 'Open to senior / lead roles and select freelance projects',
   email: '', // e.g. 'harsh@yourdomain.com'
-  linkedin: '', // e.g. 'https://www.linkedin.com/in/your-handle'
+  linkedin: 'https://www.linkedin.com/in/harshmetrey/',
   github: 'https://github.com/harshmetrey',
   npm: 'https://www.npmjs.com/~harsh_metrey',
 };

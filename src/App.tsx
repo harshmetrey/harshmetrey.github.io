@@ -14,7 +14,7 @@ const codeStandardFiles = [
 ];
 
 export default function App() {
-  const primaryContact = profile.email ? `mailto:${profile.email}` : profile.linkedin || profile.github;
+  const primaryContact = profile.linkedin || (profile.email ? `mailto:${profile.email}` : profile.github);
 
   return (
     <>
@@ -41,7 +41,7 @@ export default function App() {
             {profile.availability}
           </p>
           <div className="actions">
-            <a className="btn btn-primary" href={primaryContact}>Get in touch</a>
+            <a className="btn btn-primary" href={primaryContact} target="_blank" rel="noopener noreferrer">Get in touch</a>
             <a className="btn" href="#open-source">See my packages</a>
           </div>
         </section>
