@@ -67,18 +67,40 @@ export const packages: Package[] = [
 
 export interface Project {
   name: string;
+  /** Short pill next to the name, e.g. the release stage. */
+  badge?: string;
+  tagline?: string;
   summary: string;
+  points?: string[];
   stack: string[];
+  /** Images in /public. 'desktop' shots span the card; 'phone' shots sit side by side. */
+  screenshots?: { src: string; alt: string; kind: 'desktop' | 'phone' }[];
   link?: { label: string; href: string };
   status?: string;
 }
 
 export const projects: Project[] = [
   {
-    name: 'FinTrack',
+    name: 'Rupeewise',
+    badge: 'MVP · v0.1.0',
+    tagline: 'Salary, tax and net worth for salaried professionals in India',
     summary:
-      'A personal-finance platform for salaried professionals in India: a React web dashboard for tax, investments and net worth, and an offline-first Expo app, sharing one tested TypeScript core.',
-    stack: ['React 19', 'React Native', 'Expo Router', 'SQLite', 'Turborepo'],
+      'A personal-finance app for iOS, Android and the web. Everything stays on the device: no sign-up and no servers. One tested TypeScript core drives both the React web dashboard and the offline-first Expo app, so a tax figure or SIP projection is identical on every platform.',
+    points: [
+      'Indian income-tax engine: old vs new regime, Section 87A rebate with marginal relief, HRA exemption',
+      'Live AMFI mutual-fund NAVs, NSE stock prices and gold/silver rates, with automatic SIP crediting',
+      'Net worth from a full balance sheet, without counting a holding twice',
+      'PIN lock with an escalating wait after wrong guesses; data in on-device SQLite',
+      'Hands-on beta testing on iOS and Android; 37 unit tests in the shared core',
+    ],
+    stack: ['React 19', 'React Native', 'Expo Router', 'TypeScript', 'SQLite', 'Turborepo'],
+    screenshots: [
+      { kind: 'desktop', src: 'projects/rupeewise/web-dashboard.jpg', alt: 'Rupeewise web dashboard with the fictional sample profile: monthly in-hand pay of ₹98,075, monthly expenses, investments, a health score of 75 and the 50/30/20 budget.' },
+      { kind: 'phone', src: 'projects/rupeewise/01-home.jpg', alt: 'iPhone home screen: net worth of ₹8,79,800, health score, in-hand pay, savings rate, emergency fund and monthly cash flow.' },
+      { kind: 'phone', src: 'projects/rupeewise/02-salary.jpg', alt: 'iPhone salary and tax screen: ₹15 lakh CTC, new-regime tax and a monthly payslip down to the net take-home.' },
+      { kind: 'phone', src: 'projects/rupeewise/03-expenses.jpg', alt: 'iPhone expenses screen: insurance reserve, search, category filters and recent transactions.' },
+      { kind: 'phone', src: 'projects/rupeewise/04-wealth.jpg', alt: 'iPhone wealth screen: investments with EPF, a mutual fund SIP and a savings account, and monthly SIP totals.' },
+    ],
     status: 'Source going public soon',
   },
 ];

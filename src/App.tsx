@@ -90,8 +90,36 @@ export default function App() {
 
           {projects.map((p) => (
             <article key={p.name} className="project">
-              <h3>{p.name}</h3>
+              <div className="project-head">
+                <h3>{p.name}</h3>
+                {p.badge ? <span className="pkg-stat">{p.badge}</span> : null}
+              </div>
+              {p.tagline ? <p className="pkg-tagline">{p.tagline}</p> : null}
               <p>{p.summary}</p>
+              {p.points?.length ? (
+                <ul className="pkg-points">
+                  {p.points.map((pt) => (
+                    <li key={pt}>{pt}</li>
+                  ))}
+                </ul>
+              ) : null}
+              {p.screenshots?.length ? (
+                <div className="shots">
+                  {p.screenshots
+                    .filter((sh) => sh.kind === 'desktop')
+                    .map((sh) => (
+                      <img key={sh.src} className="shot-desktop" src={import.meta.env.BASE_URL + sh.src} alt={sh.alt} loading="lazy" width={800} height={500} />
+                    ))}
+                  <div className="shot-phones" role="list" aria-label={`${p.name} on iPhone`}>
+                    {p.screenshots
+                      .filter((sh) => sh.kind === 'phone')
+                      .map((sh) => (
+                        <img key={sh.src} role="listitem" className="shot-phone" src={import.meta.env.BASE_URL + sh.src} alt={sh.alt} loading="lazy" width={460} height={1000} />
+                      ))}
+                  </div>
+                  <p className="demo-caption">Fictional sample data, as it appears in the app's "Explore with sample data" mode.</p>
+                </div>
+              ) : null}
               <p className="stack">{p.stack.join(', ')}</p>
               {p.link ? <a href={p.link.href}>{p.link.label}</a> : p.status ? <p className="muted">{p.status}</p> : null}
             </article>

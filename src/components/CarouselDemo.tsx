@@ -24,8 +24,14 @@ export function CarouselDemo() {
     <Boundary>
       <div className="demo" aria-label="Live demo of universal-headless-carousel">
         <Carousel
-          cardWidth={280}
+          // 280px slides with a 16px gutter: each card wrapper is 296px with 8px padding on both sides.
+          cardWidth={296}
           cardHeight={168}
+          snapAlign="start"
+          cardStyle={{ padding: '0 8px', boxSizing: 'border-box' }}
+          // Pull the track left by the wrapper padding so the first card lines up with the box's padding,
+          // matching the space on the right where cards are clipped.
+          style={{ marginLeft: -8, width: 'calc(100% + 8px)' }}
           loop
           autoplay={0}
           showArrows
