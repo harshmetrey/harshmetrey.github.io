@@ -1,6 +1,7 @@
 import { lazy, Suspense } from 'react';
 import { CopyCommand } from './components/CopyCommand';
 import { NpmDownloads } from './components/NpmDownloads';
+import { VisitorCounter } from './components/VisitorCounter';
 import { credentials, experience, packages, profile, projects, services, skills } from './data/site';
 
 // The demo pulls in the carousel package; load it after first paint so the page stays fast.
@@ -176,6 +177,7 @@ export default function App() {
 
       <footer className="footer">
         <p>Built with React, TypeScript and Vite. Hosted on GitHub Pages.</p>
+        <VisitorCounter />
         <a href={`${profile.github}/harshmetrey.github.io`}>View this site's source</a>
       </footer>
     </>
